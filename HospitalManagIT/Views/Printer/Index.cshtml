@@ -1,0 +1,25 @@
+﻿@model List<HospitalManagIT.Models.Printer>
+
+<h2>Printers List</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Printer Name</th>
+            <th>Driver</th>
+            <th>Computer</th>
+            <th>Last Seen</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PrinterName</td>
+                <td>@item.DriverName</td>
+                <td>@item.ComputerName</td>
+                <td>@item.LastSeen</td>
+            </tr>
+        }
+    </tbody>
+</table>

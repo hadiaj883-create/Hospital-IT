@@ -1,0 +1,85 @@
+﻿@model HospitalManagIT.Models.SearchResultViewModel
+
+@{
+    ViewData["Title"] = "Global Search";
+}
+
+<div class="container-fluid">
+
+       
+    <h3>🔍 Global Search Results</h3>
+
+    <form method="get" class="row mb-3">
+        <div class="col-md-8">
+            <input type="text"
+                   name="q"
+                   class="form-control"
+                   placeholder="Search everything..." />
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+    </form>
+
+    <!-- COMPUTERS -->
+    <h5>🖥 Computers</h5>
+    <table class="table table-striped">
+        <tr><th>Name</th><th>IP</th><th>User</th></tr>
+        @foreach (var item in Model.Computers ?? new List<Computer>())
+        {
+            <tr>
+                <td>@item.ComputerName</td>
+                <td>@item.IPAddress</td>
+                <td>@item.UserName</td>
+            </tr>
+        }
+    </table>
+
+    <!-- PRINTERS -->
+    <h5>🖨 Printers</h5>
+    <table class="table table-striped">
+        <tr><th>Name</th></tr>
+        @foreach (var item in Model.Printers ?? new List<Printer>())
+        {
+            <tr><td>@item.PrinterName</td></tr>
+        }
+    </table>
+
+    <!-- SOFTWARE -->
+    <h5>📦 Software</h5>
+    <table class="table table-striped">
+        <tr><th>Name</th></tr>
+        @foreach (var item in Model.Softwares ?? new List<Software>())
+        {
+            <tr><td>@item.Name</td></tr>
+        }
+    </table>
+
+    <!-- USERS -->
+    <h5>👤 Users</h5>
+    <table class="table table-striped">
+        <tr><th>Username</th></tr>
+        @foreach (var item in Model.Users ?? new List<User>())
+        {
+            <tr><td>@item.Username</td></tr>
+        }
+    </table>
+
+    <!-- ALERTS -->
+    <h5>🔔 Alerts</h5>
+    <table class="table table-striped">
+        <tr><th>Message</th><th>Date</th></tr>
+        @foreach (var item in Model.Alerts ?? new List<Alert>())
+        {
+            <tr>
+                <td>@item.Message</td>
+                <td>@item.CreatedAt</td>
+            </tr>
+        }
+    </table>
+       
+
+</div>

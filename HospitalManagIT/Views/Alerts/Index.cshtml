@@ -1,0 +1,57 @@
+﻿@model List<HospitalManagIT.Models.Alert>
+
+@{
+    ViewData["Title"] = "Alerts";
+}
+
+<div class="container-fluid">
+
+    <h3>🔔 Alerts Center</h3>
+
+    <table class="table table-striped mt-3">
+
+        <thead>
+            <tr>
+                <th>Computer</th>
+                <th>Message</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.ComputerName</td>
+
+                    <td>@item.Message</td>
+
+                    <td>@item.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+
+                    <td>
+
+                        @if (!item.IsRead)
+                        {
+                            <a href="/Alerts/MarkAsRead/@item.Id"
+                               class="btn btn-sm btn-warning">
+                                Mark as Read
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Read</span>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

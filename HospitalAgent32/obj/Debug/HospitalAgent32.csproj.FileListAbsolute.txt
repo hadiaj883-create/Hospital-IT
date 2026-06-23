@@ -1,0 +1,10 @@
+C:\Users\IT\source\repos\HospitalManagIT\HospitalAgent32\bin\Debug\HospitalAgent32.exe.config
+C:\Users\IT\source\repos\HospitalManagIT\HospitalAgent32\bin\Debug\HospitalAgent32.exe
+C:\Users\IT\source\repos\HospitalManagIT\HospitalAgent32\bin\Debug\HospitalAgent32.pdb
+C:\Users\IT\source\repos\HospitalManagIT\HospitalAgent32\bin\Debug\Newtonsoft.Json.dll
+C:\Users\IT\source\repos\HospitalManagIT\HospitalAgent32\bin\Debug\Newtonsoft.Json.xml
+C:\Users\IT\source\repos\HospitalManagIT\HospitalAgent32\obj\Debug\HospitalAgent32.csproj.AssemblyReference.cache
+C:\Users\IT\source\repos\HospitalManagIT\HospitalAgent32\obj\Debug\HospitalAgent32.csproj.CoreCompileInputs.cache
+C:\Users\IT\source\repos\HospitalManagIT\HospitalAgent32\obj\Debug\Hospital.E110F8CB.Up2Date
+C:\Users\IT\source\repos\HospitalManagIT\HospitalAgent32\obj\Debug\HospitalAgent32.exe
+C:\Users\IT\source\repos\HospitalManagIT\HospitalAgent32\obj\Debug\HospitalAgent32.pdb

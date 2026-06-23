@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../HospitalAgent/HospitalAgent/HospitalAgent.csproj" />
+  <Project Path="HospitalManagIT/HospitalManagIT.csproj" />
+</Solution>

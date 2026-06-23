@@ -1,0 +1,38 @@
+﻿@model HospitalManagIT.Models.Maintenance
+
+<h3>🔧 ثبت عملیات تعمیرات</h3>
+
+<form method="post">
+
+    ```
+    <div class="mb-3">
+        <label>Computer</label>
+        <input asp-for="ComputerName"
+               value="@ViewBag.ComputerName"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Operation</label>
+        <input asp-for="Action"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="Description"
+                  class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Technician</label>
+        <input asp-for="Technician"
+               class="form-control" />
+    </div>
+
+    <button class="btn btn-success">
+        Save
+    </button>
+    ```
+
+</form>

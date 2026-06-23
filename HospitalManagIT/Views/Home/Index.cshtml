@@ -1,0 +1,215 @@
+﻿@model HospitalManagIT.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+
+       
+    <h3 class="mb-4">🧠 Hospital Asset Dashboard</h3>
+
+    <!-- SEARCH -->
+    <form method="get" action="/Computers/Index" class="row mb-3">
+
+        <div class="col-md-6">
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Search by Computer Name or IP..." />
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">
+                🔍 Search
+            </button>
+        </div>
+
+    </form>
+
+    <!-- CARDS -->
+    <div class="row">
+
+        <div class="col-md-3">
+            <div class="card bg-primary text-white shadow p-3">
+                🖥 Total Computers
+                <h2 id="totalCount">@Model.TotalComputers</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-success text-white shadow p-3">
+                🟢 Online
+                <h2 id="onlineCount">@Model.OnlineComputers</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-danger text-white shadow p-3">
+                🔴 Offline
+                <h2 id="offlineCount">@Model.OfflineComputers</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-warning text-white shadow p-3">
+                🖨 Printers
+                <h2>@Model.TotalPrinters</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LATEST COMPUTERS -->
+    <div class="card mt-4 shadow">
+
+        <div class="card-header bg-dark text-white">
+            🔥 Latest Active Systems
+        </div>
+
+        <div class="card-body p-0">
+
+            <table class="table table-striped mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>IP</th>
+                        <th>Last Seen</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.LatestComputers)
+                    {
+                        <tr>
+
+                            <td>
+                                <a href="/Computers/Details/@item.Id">
+                                    @item.ComputerName
+                                </a>
+                            </td>
+
+                            <td>@item.IPAddress</td>
+
+                            <td>
+                                @item.LastSeen.ToString("yyyy-MM-dd HH:mm")
+                            </td>
+
+                            <td>
+                                @if (item.LastSeen >= DateTime.Now.AddMinutes(-10))
+                                {
+                                    <span class="badge bg-success">🟢 Online</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">🔴 Offline</span>
+                                }
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- CHART -->
+    <div class="card mt-4 shadow">
+
+        <div class="card-header bg-primary text-white">
+            📊 Computer Status Chart
+        </div>
+
+        <div class="card-body text-center">
+
+            <div style="width:300px;height:300px;margin:auto;">
+                <canvas id="computerChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+       
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const ctx = document.getElementById('computerChart');
+
+    const computerChart = new Chart(ctx, {
+
+    type: 'doughnut',
+
+    data: {
+    labels: ['Online', 'Offline'],
+
+    datasets: [{
+    data: [
+    @Model.OnlineComputers,
+    @Model.OfflineComputers
+    ],
+
+    backgroundColor: [
+    '#198754',
+    '#dc3545'
+    ]
+    }]
+    },
+
+    options: {
+    responsive: true,
+    maintainAspectRatio: false
+    }
+    });
+
+    connection.on("ReceiveUpdate", async function(message)
+    {
+    console.log("MESSAGE RECEIVED:");
+    console.log(message);
+
+    try
+    {
+    const response = await fetch('/api/dashboard');
+    const data = await response.json();
+
+    document.getElementById("totalCount").innerText = data.total;
+    document.getElementById("onlineCount").innerText = data.online;
+    document.getElementById("offlineCount").innerText = data.offline;
+
+    computerChart.data.datasets[0].data = [
+    data.online,
+    data.offline
+    ];
+
+    computerChart.update();
+
+    alert(message);
+    }
+    catch(error)
+    {
+    console.error(error);
+    }
+    });
+
+    connection.start()
+    .then(function ()
+    {
+    console.log("SignalR Connected Successfully");
+    })
+    .catch(function (err)
+    {
+    console.error("SignalR Error:");
+    console.error(err);
+    });
+
+</script>

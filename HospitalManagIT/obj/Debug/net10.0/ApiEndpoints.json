@@ -1,0 +1,96 @@
+[
+  {
+    "ContainingType": "HospitalManagIT.Controllers.ComputerApiController",
+    "Method": "SaveComputer",
+    "RelativePath": "api/ComputerApi",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "computer",
+        "Type": "HospitalManagIT.Models.Computer",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HospitalManagIT.Controllers.ComputerApiController",
+    "Method": "Test",
+    "RelativePath": "api/ComputerApi/test",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HospitalManagIT.Controllers.DashboardApiController",
+    "Method": "GetStats",
+    "RelativePath": "api/dashboard",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HospitalManagIT.Controllers.MonitorApiController",
+    "Method": "SaveMonitor",
+    "RelativePath": "api/MonitorApi",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "monitor",
+        "Type": "HospitalManagIT.Models.MonitorInfo",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HospitalManagIT.Controllers.PrinterApiController",
+    "Method": "SavePrinter",
+    "RelativePath": "api/PrinterApi",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "printer",
+        "Type": "HospitalManagIT.Models.Printer",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HospitalManagIT.Controllers.SoftwareApiController",
+    "Method": "SaveSoftware",
+    "RelativePath": "api/SoftwareApi",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "software",
+        "Type": "HospitalManagIT.Models.Software",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HospitalManagIT.Controllers.SoftwareApiController",
+    "Method": "GetAll",
+    "RelativePath": "api/SoftwareApi",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]
